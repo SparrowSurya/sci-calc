@@ -266,7 +266,7 @@ mod tests {
         );
         assert_eq!(
             tokenise("**".to_string()),
-            Ok(vec![Token::Pow(0), Token::Eof(1)])
+            Ok(vec![Token::Pow(0), Token::Eof(2)])
         );
         assert_eq!(
             tokenise("&".to_string()),

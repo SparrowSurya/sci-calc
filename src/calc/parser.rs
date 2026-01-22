@@ -1,6 +1,6 @@
 use crate::calc::common::{Float, Integer};
 use crate::calc::lexer::{LexerErr, Tokeniser};
-use crate::calc::nodes::{Atom, BinOp, Expr, UnOp};
+use crate::calc::nodes::{Atom, BinOp, Expr, UnOp, Name};
 use crate::calc::token::Token;
 
 #[derive(Debug, PartialEq)]
@@ -47,8 +47,8 @@ where
             Token::Int(v, radix, _) => Expr::Atom(self.parse_int(v, radix)?),
             Token::Float(v, _) => Expr::Atom(self.parse_float(v)?),
             Token::Name(v, _) => match self.peek()? {
-                Token::Lparen(_) => Expr::Atom(Atom::Func(v, self.parse_args()?)),
-                _ => Expr::Atom(Atom::Const(v)),
+                Token::Lparen(_) => Expr::Atom(Atom::Func(Name(v), self.parse_args()?)),
+                _ => Expr::Atom(Atom::Const(Name(v))),
             },
             Token::Lparen(_) => {
                 let expr = self.parse_expr(0.0);
@@ -141,8 +141,8 @@ where
             Token::Int(v, radix, _) => Result::Ok(Expr::Atom(self.parse_int(v, radix)?)),
             Token::Float(v, _) => Result::Ok(Expr::Atom(self.parse_float(v)?)),
             Token::Name(v, _) => match self.peek()? {
-                Token::Lparen(_) => Result::Ok(Expr::Atom(Atom::Func(v, self.parse_args()?))),
-                _ => Result::Ok(Expr::Atom(Atom::Const(v))),
+                Token::Lparen(_) => Result::Ok(Expr::Atom(Atom::Func(Name(v), self.parse_args()?))),
+                _ => Result::Ok(Expr::Atom(Atom::Const(Name(v)))),
             },
             Token::Lparen(_) => {
                 let expr = self.parse_expr(0.0)?;

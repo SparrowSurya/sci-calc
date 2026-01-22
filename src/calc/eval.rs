@@ -54,13 +54,13 @@ fn eval_atom(ctx: &Context, atom: &Atom) -> EvalResult {
     match atom {
         Atom::Int(i) => Result::Ok(Value::Int(*i)),
         Atom::Float(f) => Result::Ok(Value::Float(*f)),
-        Atom::Const(name) => Result::Ok(eval_const(ctx, name.to_string())?),
+        Atom::Const(name) => Result::Ok(eval_const(ctx, name.0.to_string())?),
         Atom::Func(name, args) => {
             let values: Vec<Value> = args
                 .iter()
                 .map(|e| eval_expr(ctx, e))
                 .collect::<Result<Vec<_>, _>>()?;
-            Result::Ok(eval_func(ctx, name.to_string(), &values)?)
+            Result::Ok(eval_func(ctx, name.0.to_string(), &values)?)
         }
     }
 }

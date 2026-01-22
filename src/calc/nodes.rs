@@ -32,8 +32,17 @@ pub enum Expr {
 pub enum Atom {
     Int(Integer),
     Float(Float),
-    Const(String),
-    Func(String, Vec<Expr>),
+    Const(Name),
+    Func(Name, Vec<Expr>),
+}
+
+#[derive(Clone, PartialEq)]
+pub struct Name(pub String);
+
+impl fmt::Debug for Name {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}", self.0)
+    }
 }
 
 impl fmt::Debug for UnOp {
@@ -82,9 +91,9 @@ impl fmt::Debug for Atom {
         match self {
             Atom::Int(i) => write!(f, "{}", i),
             Atom::Float(fl) => write!(f, "{}", fl),
-            Atom::Const(name) => write!(f, "{}", name),
+            Atom::Const(name) => write!(f, "{:?}", name),
             Atom::Func(name, args) => {
-                write!(f, "{}(", name)?;
+                write!(f, "{:?}(", name)?;
                 for (i, arg) in args.iter().enumerate() {
                     if i > 0 {
                         write!(f, ", ")?;
