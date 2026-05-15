@@ -1,6 +1,22 @@
 use crate::calc::common::{Float, Integer};
 use std::fmt;
 
+
+#[derive(Clone, PartialEq)]
+pub enum Statement {
+    Assign(Name, Expr),
+}
+
+#[derive(Clone, PartialEq)]
+pub enum Expr {
+    UnOp(UnOp, Box<Expr>),
+    BinOp(BinOp, Box<Expr>, Box<Expr>),
+    Atom(Atom),
+}
+
+#[derive(Clone, PartialEq)]
+pub struct Name(pub String);
+
 #[derive(Clone, PartialEq)]
 pub enum UnOp {
     Pos,
@@ -22,13 +38,6 @@ pub enum BinOp {
 }
 
 #[derive(Clone, PartialEq)]
-pub enum Expr {
-    UnOp(UnOp, Box<Expr>),
-    BinOp(BinOp, Box<Expr>, Box<Expr>),
-    Atom(Atom),
-}
-
-#[derive(Clone, PartialEq)]
 pub enum Atom {
     Int(Integer),
     Float(Float),
@@ -36,8 +45,30 @@ pub enum Atom {
     Func(Name, Vec<Expr>),
 }
 
-#[derive(Clone, PartialEq)]
-pub struct Name(pub String);
+
+impl fmt::Debug for Statement {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Statement::Assign(lhs, rhs) => {
+                write!(f, "{:?} = {:?}", lhs, rhs)
+            }
+        }
+    }
+}
+
+impl fmt::Debug for Expr {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Expr::UnOp(op, expr) => {
+                write!(f, "({:?}{:?})", op, expr)
+            }
+            Expr::BinOp(op, left, right) => {
+                write!(f, "({:?} {:?} {:?})", left, op, right)
+            }
+            Expr::Atom(a) => write!(f, "{:?}", a),
+        }
+    }
+}
 
 impl fmt::Debug for Name {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -69,20 +100,6 @@ impl fmt::Debug for BinOp {
             BinOp::Xor => "^",
         };
         write!(f, "{}", sym)
-    }
-}
-
-impl fmt::Debug for Expr {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Expr::UnOp(op, expr) => {
-                write!(f, "({:?}{:?})", op, expr)
-            }
-            Expr::BinOp(op, left, right) => {
-                write!(f, "({:?} {:?} {:?})", left, op, right)
-            }
-            Expr::Atom(a) => write!(f, "{:?}", a),
-        }
     }
 }
 

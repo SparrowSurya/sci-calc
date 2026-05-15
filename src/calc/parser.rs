@@ -1,6 +1,6 @@
 use crate::calc::common::{Float, Integer};
 use crate::calc::lexer::{LexerErr, Tokeniser};
-use crate::calc::nodes::{Atom, BinOp, Expr, UnOp, Name};
+use crate::calc::nodes::{Atom, BinOp, Expr, UnOp, Name, Statement};
 use crate::calc::token::Token;
 
 #[derive(Debug, PartialEq)]
@@ -42,6 +42,10 @@ where
         self.parse_expr(0.0)
     }
 
+    fn parse_statement(&mut self) {
+
+    }
+
     fn parse_expr(&mut self, min_bp: f32) -> Result<Expr, ParserErr> {
         let mut lhs = match self.consume()? {
             Token::Int(v, radix, _) => Expr::Atom(self.parse_int(v, radix)?),
@@ -60,7 +64,7 @@ where
                         ))
                     }
                 };
-            }
+            },
             Token::Plus(_) => Expr::UnOp(UnOp::Pos, Box::new(self.parse_unary()?)),
             Token::Minus(_) => Expr::UnOp(UnOp::Neg, Box::new(self.parse_unary()?)),
             Token::Not(_) => Expr::UnOp(UnOp::Not, Box::new(self.parse_unary()?)),
@@ -69,6 +73,14 @@ where
 
         loop {
             let op = match self.peek()? {
+                Token::Equal(_) => {
+                    if let Statement::Assign(_, _) = lhs {
+                        return Result::Ok(Assign(lhs, self.parse_expr(0.0)?));
+                    }
+                    return Err(ParserErr::SyntaxError(
+                        "Lhs of = should be a variable".to_string()
+                    ));
+                },
                 Token::Plus(_) => BinOp::Plus,
                 Token::Minus(_) => BinOp::Minus,
                 Token::Mul(_) => BinOp::Mul,

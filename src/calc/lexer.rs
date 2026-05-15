@@ -183,6 +183,11 @@ impl Lexer {
             return Ok(Token::Xor(start));
         }
 
+        if ch == '=' {
+            self.advance();
+            return Ok(Token::Equal(start));
+        }
+
         if ch == ',' {
             self.advance();
             return Ok(Token::Comma(start));

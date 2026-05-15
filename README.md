@@ -1,7 +1,6 @@
 # Scientific Calculator
 
-UPCOMING-FEATURES:
-* [FEAT] factorial operator
+## UPCOMING-FEATURES:
 * [REPL] override existing constant value
 * [REPL] REPL commands
 * [REPL,FEAT] variables
@@ -20,7 +19,7 @@ UPCOMING-FEATURES:
 * [REPL,CLI] better error description and markers and help messages
 * [REPL] coloring input expression in while typing
 
-MAYBE:
+## MAYBE:
 * conditional values & comparison operators
 * vectors
 * matrices
@@ -28,5 +27,10 @@ MAYBE:
 * differentials
 * integrals
 
-SYNTAX-DETAIL-PENDING:
+## SYNTAX-DETAIL-PENDING:
 * [FUNC] base N
+
+## FUNCTIONS:
+* Syntax:
+    * Zero argument (same as constant expression): `NAME=@:EXPR`
+    * One argument: `NAME=@(NAME):EXPR`
